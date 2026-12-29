@@ -1,402 +1,226 @@
-import { portfolioContent } from "./site-content.js";
+(() => {
+  const content = window.portfolioContent;
+  const art = window.portfolioArt;
+  const $ = (selector) => document.querySelector(selector);
 
-const setText = (selector, value) => {
-  document.querySelectorAll(selector).forEach((node) => {
-    node.textContent = value;
-  });
-};
+  const escapeHtml = (value = "") =>
+    String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
 
-const escapeHtml = (value = "") =>
-  String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+  const linkAttrs = (link) =>
+    `href="${escapeHtml(link.href)}"` +
+    (link.href.startsWith("http") ? ' target="_blank" rel="noreferrer"' : "") +
+    (link.download ? " download" : "");
 
-const renderFacts = () => {
-  const root = document.querySelector("#hero-facts");
-  if (!root) return;
+  const icons = {
+    email: '<rect x="3" y="5" width="18" height="14" rx="4"/><path d="M4 8l8 6 8-6"/>',
+    github: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/>',
+    resume: '<path d="M14 3H8a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8zM14 3v5h5M9 13h6M9 17h4"/>',
+  };
 
-  root.innerHTML = portfolioContent.facts
-    .map(
-      (fact) => `
-        <div class="fact-row">
-          <dt>${fact.label}</dt>
-          <dd>${fact.value}</dd>
-        </div>
-      `,
-    )
-    .join("");
-};
+  const renderText = () => {
+    document.title = content.meta.title;
+    $('meta[name="description"]').setAttribute("content", content.meta.description);
 
-const renderStats = () => {
-  const root = document.querySelector("#stat-grid");
-  if (!root) return;
+    document.querySelectorAll("[data-text]").forEach((node) => {
+      const value = node.dataset.text.split(".").reduce((data, key) => data?.[key], content.profile);
+      if (value) node.textContent = value;
+    });
 
-  root.innerHTML = portfolioContent.stats
-    .map(
-      (stat) => `
-        <div class="stat-card">
-          <strong>${stat.value}</strong>
-          <span>${stat.label}</span>
-        </div>
-      `,
-    )
-    .join("");
-};
+    document.querySelectorAll("[data-link]").forEach((node) => {
+      const link = content.contactLinks.find((item) => item.id === node.dataset.link);
+      if (link) node.href = link.href;
+    });
 
-const renderPills = () => {
-  const root = document.querySelector("#fit-pill-row");
-  if (!root) return;
+    $("#year").textContent = new Date().getFullYear();
+  };
 
-  root.innerHTML = portfolioContent.fitPills
-    .map((item) => `<span class="pill">${item}</span>`)
-    .join("");
-};
-
-const renderStrengths = () => {
-  const root = document.querySelector("#strength-grid");
-  if (!root) return;
-
-  root.innerHTML = portfolioContent.strengths
-    .map(
-      (item) => `
-        <article class="highlight-card" data-reveal>
-          <p class="card-kicker">Highlight</p>
-          <h3>${item.title}</h3>
-          <p>${item.description}</p>
-        </article>
-      `,
-    )
-    .join("");
-};
-
-const renderSkills = () => {
-  const root = document.querySelector("#skill-grid");
-  if (!root) return;
-
-  root.innerHTML = portfolioContent.skills
-    .map(
-      (group) => `
-        <article class="skill-row" data-reveal>
-          <h3 class="skill-label">${group.title}</h3>
-          <div class="skill-tags">
-            ${group.items
-              .map((item, index) => `<span class="skill-tag skill-tag-${(index % 6) + 1}">${item}</span>`)
-              .join("")}
-          </div>
-        </article>
-      `,
-    )
-    .join("");
-};
-
-const renderProjects = () => {
-  const root = document.querySelector("#project-grid");
-  if (!root) return;
-
-  root.innerHTML = portfolioContent.projects
-    .map(
-      (project, index) => `
-        <article class="project-card" data-reveal>
-          <div>
-            <div class="project-header">
-              <span class="project-badge">${project.badge}</span>
-              <span class="project-meta">${project.period}</span>
-            </div>
-            <h3>${project.title}</h3>
-            <p>${project.description}</p>
-            <div class="pill-row">
-              ${project.pills.map((pill) => `<span class="pill">${pill}</span>`).join("")}
-            </div>
-          </div>
-          <div class="project-detail">
-            <div class="project-note">
-              <strong>${project.impactTitle}</strong>
-              <p>${project.impact}</p>
-            </div>
-            <button class="button button-secondary project-more-button" type="button" data-project-index="${index}">
-              더보기
+  const renderWork = () => {
+    $("#gallery").innerHTML = content.projects
+      .map(
+        (project, index) => `
+          <article class="piece">
+            <button class="piece-open" type="button" data-project="${index}" aria-haspopup="dialog">
+              <span class="piece-picture">${art[project.art]}</span>
+              <span class="piece-head">
+                <span class="piece-title">${escapeHtml(project.name)}</span>
+                <span class="piece-more">자세히</span>
+              </span>
+              <span class="piece-summary">${escapeHtml(project.summary)}</span>
+              <span class="piece-meta">${escapeHtml(project.period)}, ${escapeHtml(project.badge)}</span>
             </button>
-          </div>
-        </article>
-      `,
-    )
-    .join("");
-};
+          </article>`,
+      )
+      .join("");
 
-const getProjectModal = () => {
-  let modal = document.querySelector("#project-modal");
-  if (modal) return modal;
+    $("#footer-work").innerHTML = content.projects
+      .map((project, index) => `<li><a href="#work" data-project="${index}">${escapeHtml(project.name)}</a></li>`)
+      .join("");
+  };
 
-  modal = document.createElement("div");
-  modal.className = "project-modal";
-  modal.id = "project-modal";
-  modal.setAttribute("aria-hidden", "true");
-  modal.innerHTML = `
-    <div class="project-modal-backdrop" data-modal-close></div>
-    <section
-      class="project-modal-panel"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="project-modal-title"
-      tabindex="-1"
-    >
-      <button class="project-modal-close" type="button" aria-label="상세 팝업 닫기" data-modal-close>
-        <span aria-hidden="true">&times;</span>
-      </button>
-      <div class="project-modal-content"></div>
-    </section>
-  `;
-  document.body.append(modal);
-  return modal;
-};
+  const renderCareer = () => {
+    $("#career-list").innerHTML = content.career
+      .map(
+        (item) => `
+          <li>
+            <div><strong>${escapeHtml(item.company)}</strong><time>${escapeHtml(item.period)}</time></div>
+            <div>
+              <p>${escapeHtml(item.summary)}</p>
+              <ul>${item.roles.map((role) => `<li>${escapeHtml(role)}</li>`).join("")}</ul>
+            </div>
+          </li>`,
+      )
+      .join("");
+  };
 
-const renderProjectModalContent = (project) => {
-  const detail = project.detail || {};
-  const tasks = detail.tasks || [];
-  const images =
-    detail.images?.filter((item) => item?.src) ||
-    (detail.image?.src ? [detail.image] : []);
-  const placeholderLabel = detail.placeholderLabel || "이미지 영역";
-  const placeholderCaption = detail.placeholderCaption || "프로젝트 이미지를 넣을 수 있는 공간입니다.";
-  const mediaMarkup = images.length
-    ? `
-      <div class="project-modal-media-grid ${images.length === 1 ? "is-single" : ""}">
-        ${images
+  const renderContact = () => {
+    $("#channels").innerHTML = content.contactLinks
+      .map(
+        (link) => `
+          <a class="channel" ${linkAttrs(link)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">${icons[link.id]}</svg>
+            <strong>${escapeHtml(link.label)}</strong>
+            <span>${escapeHtml(link.note)}</span>
+          </a>`,
+      )
+      .join("");
+
+    $("#footer-contact").innerHTML = content.contactLinks
+      .map((link) => `<li><a ${linkAttrs(link)}>${escapeHtml(link.label)}</a></li>`)
+      .join("");
+  };
+
+  const detailMarkup = (project) => {
+    const { images = [], drawingCaption, overview, tasks, result } = project.detail;
+    const shots = images.length
+      ? images
           .map(
             (image) => `
-              <figure class="project-modal-media">
-                <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt || project.title)}" />
-                ${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ""}
-              </figure>
-            `,
+              <figure>
+                <a href="${escapeHtml(image.src)}" target="_blank" title="원본 크기로 보기">
+                  <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" />
+                </a>
+                <figcaption>${escapeHtml(image.caption)}</figcaption>
+              </figure>`,
           )
-          .join("")}
+          .join("")
+      : `<figure><div class="drawing">${art[project.art]}</div><figcaption>${escapeHtml(drawingCaption)}</figcaption></figure>`;
+
+    return `
+      <div class="detail-bar">
+        <span>${escapeHtml(project.badge)}, ${escapeHtml(project.period)}</span>
+        <button class="detail-close" type="button" aria-label="닫기" data-close>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg>
+        </button>
       </div>
-    `
-    : `
-      <figure class="project-modal-media project-modal-media-empty">
-        <div class="project-modal-image-placeholder" aria-hidden="true">
-          <span>${escapeHtml(placeholderLabel)}</span>
+      <div class="detail-body" tabindex="-1">
+        <h2 id="detail-title">${escapeHtml(project.title)}</h2>
+        <p class="detail-overview">${escapeHtml(project.description)}</p>
+        <div class="shots">${shots}</div>
+        <div class="detail-columns">
+          <div><h3>맡은 일</h3><ul>${tasks.map((task) => `<li>${escapeHtml(task)}</li>`).join("")}</ul></div>
+          <div><h3>어떻게 풀었나</h3><p>${escapeHtml(overview)}</p></div>
+          <div><h3>기여한 부분</h3><p>${escapeHtml(project.impact)}</p></div>
+          <div><h3>성과와 배운 점</h3><p>${escapeHtml(result)}</p></div>
         </div>
-        <figcaption>${escapeHtml(placeholderCaption)}</figcaption>
-      </figure>
-    `;
+        <ul class="stack" aria-label="사용 기술">${project.pills.map((pill) => `<li>${escapeHtml(pill)}</li>`).join("")}</ul>
+      </div>`;
+  };
 
-  return `
-    <div class="project-modal-head">
-      <span class="project-badge">${escapeHtml(project.badge)}</span>
-      <span class="project-meta">${escapeHtml(project.period)}</span>
-    </div>
-    <h2 id="project-modal-title">${escapeHtml(project.title)}</h2>
-    ${mediaMarkup}
-    <p class="project-modal-description">${escapeHtml(detail.overview || project.description)}</p>
-    <div class="project-modal-grid">
-      <div class="project-modal-section">
-        <strong>맡은 일</strong>
-        <ul>
-          ${tasks.map((task) => `<li>${escapeHtml(task)}</li>`).join("")}
-        </ul>
-      </div>
-      <div class="project-modal-section">
-        <strong>성과와 배운 점</strong>
-        <p>${escapeHtml(detail.result || project.impact)}</p>
-      </div>
-    </div>
-    <div class="pill-row">
-      ${project.pills.map((pill) => `<span class="pill">${escapeHtml(pill)}</span>`).join("")}
-    </div>
-  `;
-};
+  const bindDetail = () => {
+    const dialog = $("#detail");
 
-const closeProjectModal = () => {
-  const modal = document.querySelector("#project-modal");
-  if (!modal) return;
-
-  modal.classList.remove("is-open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("is-modal-open");
-};
-
-const openProjectModal = (project) => {
-  const modal = getProjectModal();
-  const content = modal.querySelector(".project-modal-content");
-  const panel = modal.querySelector(".project-modal-panel");
-  if (!content || !panel) return;
-
-  content.innerHTML = renderProjectModalContent(project);
-  modal.classList.add("is-open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("is-modal-open");
-  panel.focus();
-};
-
-const bindProjectModal = () => {
-  const root = document.querySelector("#project-grid");
-  if (!root) return;
-
-  root.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-project-index]");
-    if (!button) return;
-
-    const project = portfolioContent.projects[Number(button.dataset.projectIndex)];
-    if (project) {
-      openProjectModal(project);
-    }
-  });
-
-  document.addEventListener("click", (event) => {
-    if (event.target.closest("[data-modal-close]")) {
-      closeProjectModal();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeProjectModal();
-    }
-  });
-};
-
-const renderCareer = () => {
-  const root = document.querySelector("#career-grid");
-  if (!root) return;
-
-  root.innerHTML = portfolioContent.career
-    .map(
-      (item) => `
-        <article class="career-card" data-reveal>
-          <div class="career-company">
-            <p class="career-period">${item.period}</p>
-            <h3>${item.company}</h3>
-            <p class="career-summary">${item.summary}</p>
-          </div>
-          <div class="career-role-list">
-            ${item.roles
-              .map(
-                (role) => `
-                  <div class="career-role">
-                    <strong>${role}</strong>
-                  </div>
-                `,
-              )
-              .join("")}
-          </div>
-        </article>
-      `,
-    )
-    .join("");
-};
-
-const renderTimeline = () => {
-  const root = document.querySelector("#timeline");
-  if (!root) return;
-
-  root.innerHTML = portfolioContent.process
-    .map(
-      (item) => `
-        <article class="timeline-card" data-reveal>
-          <span class="timeline-step">${item.step}</span>
-          <h3>${item.title}</h3>
-          <p>${item.description}</p>
-        </article>
-      `,
-    )
-    .join("");
-};
-
-const renderContacts = () => {
-  const root = document.querySelector("#contact-links");
-  if (!root) return;
-
-  root.innerHTML = portfolioContent.contactLinks
-    .map(
-      (link, index) => `
-        <a
-          class="button ${index === 0 ? "button-primary" : index === 1 ? "button-secondary" : "button-ghost"}"
-          href="${link.href}"
-          ${link.href.startsWith("http") ? 'target="_blank" rel="noreferrer"' : ""}
-        >
-          ${link.label}
-        </a>
-      `,
-    )
-    .join("");
-};
-
-const bindNav = () => {
-  const button = document.querySelector(".nav-toggle");
-  const nav = document.querySelector(".site-nav");
-  if (!button || !nav) return;
-
-  button.addEventListener("click", () => {
-    const next = !nav.classList.contains("is-open");
-    nav.classList.toggle("is-open", next);
-    button.setAttribute("aria-expanded", String(next));
-  });
-
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      button.setAttribute("aria-expanded", "false");
+    document.addEventListener("click", (event) => {
+      const opener = event.target.closest("[data-project]");
+      if (opener) {
+        event.preventDefault();
+        dialog.innerHTML = detailMarkup(content.projects[Number(opener.dataset.project)]);
+        document.documentElement.style.overflow = "hidden";
+        dialog.showModal();
+        return;
+      }
+      // 닫기 버튼 또는 팝업 바깥
+      if (event.target.closest("[data-close]") || event.target === dialog) dialog.close();
     });
-  });
-};
 
-const bindReveal = () => {
-  const items = document.querySelectorAll("[data-reveal]");
-  if (!items.length) return;
+    dialog.addEventListener("close", () => {
+      document.documentElement.style.overflow = "";
+    });
+  };
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.16 },
-  );
+  // 서버가 없으므로 메일 앱에 내용을 채워 엽니다.
+  const bindForm = () => {
+    const form = $("#message-form");
+    const messages = {
+      name: () => "이름을 적어 주세요.",
+      email: (field) =>
+        field.validity.valueMissing ? "답장받을 이메일을 적어 주세요." : "이메일 형식을 확인해 주세요. 예: you@example.com",
+      message: () => "메시지를 적어 주세요.",
+    };
+    const fields = Object.keys(messages).map((name) => form.elements[name]);
 
-  items.forEach((item) => observer.observe(item));
-};
+    const check = (field) => {
+      const ok = field.checkValidity() && field.value.trim() !== "";
+      field.setAttribute("aria-invalid", String(!ok));
+      $(`#e-${field.name}`).textContent = ok ? "" : messages[field.name](field);
+      return ok;
+    };
 
-const boot = () => {
-  const { meta, profile } = portfolioContent;
+    fields.forEach((field) =>
+      field.addEventListener("input", () => {
+        if (field.getAttribute("aria-invalid") === "true") check(field);
+      }),
+    );
 
-  document.title = meta.title;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const wrong = fields.filter((field) => !check(field));
+      if (wrong.length) {
+        wrong[0].focus();
+        return;
+      }
+      const [name, email, message] = fields.map((field) => field.value.trim());
+      const address = content.contactLinks.find((link) => link.id === "email").href;
+      const subject = encodeURIComponent(`[포트폴리오] ${name}님의 메시지`);
+      const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+      window.location.href = `${address}?subject=${subject}&body=${body}`;
+      $("#form-status").textContent = "메일 앱이 열리지 않으면 위의 이메일 주소로 보내 주세요.";
+    });
+  };
 
-  const description = document.querySelector('meta[name="description"]');
-  if (description) {
-    description.setAttribute("content", meta.description);
-  }
+  const bindHeroSize = () => {
+    const picture = $(".hero-picture");
+    new ResizeObserver(() => {
+      $("#hero-size").textContent = `${Math.round(picture.clientWidth)} × ${Math.round(picture.clientHeight)}`;
+    }).observe(picture);
+  };
 
-  setText("[data-name]", profile.name);
-  setText("[data-role]", profile.role);
-  setText("[data-tagline]", profile.tagline);
-  setText("[data-summary]", profile.summary);
-  setText("[data-story]", profile.story);
-  setText("[data-why-karrot]", profile.whyKarrot);
+  const bindRise = () => {
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }),
+      { threshold: 0.08 },
+    );
+    document.querySelectorAll(".piece").forEach((piece) => {
+      piece.classList.add("will-rise");
+      observer.observe(piece);
+    });
+  };
 
-  renderFacts();
-  renderStats();
-  renderPills();
-  renderStrengths();
-  renderSkills();
-  renderProjects();
-  bindProjectModal();
+  renderText();
+  renderWork();
   renderCareer();
-  renderTimeline();
-  renderContacts();
-  bindNav();
-  bindReveal();
-
-  const year = document.querySelector("#current-year");
-  if (year) {
-    year.textContent = String(new Date().getFullYear());
-  }
-};
-
-boot();
+  renderContact();
+  bindDetail();
+  bindForm();
+  bindHeroSize();
+  bindRise();
+})();

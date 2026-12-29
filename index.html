@@ -3,110 +3,142 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>조용장 | Frontend Portfolio</title>
+    <meta name="theme-color" content="#1b2932" />
+    <title>조용장 | 프론트엔드 개발자</title>
     <meta
       name="description"
-      content="동네의 문제를 따뜻하고 실용적인 인터페이스로 풀어내는 프론트엔드 포트폴리오입니다."
+      content="프론트엔드 개발자 조용장의 포트폴리오. 사내 결재 서비스와 어드민, 웹 메신저를 만들고 운영합니다."
     />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2302444b'/%3E%3Cpath d='M9 16.500l5 5 9-10' fill='none' stroke='%2367e8f9' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/innks/NanumSquareRound@master/nanumsquareround.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
     <link rel="stylesheet" href="./styles/main.css" />
   </head>
-  <body class="page-home">
-    <div class="page-shell">
-      <header class="site-header">
-        <div class="container header-inner">
-          <a class="brand" href="#top" aria-label="맨 위로 이동">
-            <span class="brand-mark">J</span>
-            <span class="brand-copy">
-              <strong data-name>조용장</strong>
-              <span>Frontend Portfolio</span>
-            </span>
-          </a>
+  <body>
+    <a class="skip" href="#work">본문으로 건너뛰기</a>
 
-          <button class="nav-toggle" type="button" aria-expanded="false" aria-label="메뉴 열기">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-
-          <nav class="site-nav">
-            <a href="#top">소개</a>
-            <a href="#skills">기술</a>
-            <a href="#projects">프로젝트</a>
-            <a href="#career">커리어</a>
-          </nav>
+    <header class="site-header" id="top">
+      <div class="brand-row">
+        <a class="text-link" href="https://github.com/dydwkd486" target="_blank" rel="noreferrer" data-link="github">GitHub</a>
+        <a class="brand" href="#top"><span class="seal" aria-hidden="true">조</span>조용장</a>
+        <div class="brand-actions">
+          <a class="text-link" href="./jo_yongjang_resume.docx" download data-link="resume">이력서</a>
+          <a class="button button-small" href="#contact">연락하기</a>
         </div>
-      </header>
+      </div>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#work"><span aria-hidden="true">/</span>작업</a>
+        <a href="#career"><span aria-hidden="true">/</span>경력</a>
+        <a href="#skills"><span aria-hidden="true">/</span>기술</a>
+        <a href="#contact"><span aria-hidden="true">/</span>연락</a>
+      </nav>
+    </header>
 
-      <main id="top">
-        <section class="hero-section">
-          <div class="container hero-layout">
-            <div class="hero-primary">
-              <div class="hero-copy" data-reveal>
-                <p class="eyebrow">Danggeun-inspired, warm and practical</p>
-                <h1> 프론트엔드 개발자 포트폴리오</h1>
-                <p class="hero-description" data-tagline></p>
-                <div class="hero-actions">
-                  <a class="button button-primary" href="#projects">프로젝트 보기</a>
-                  <a class="button button-secondary" href="#contact">연락하기</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="hero-secondary" data-reveal>
-              <aside class="hero-card">
-                <p class="card-kicker">Profile Snapshot</p>
-                <h2 data-role></h2>
-                <p class="hero-card-summary" data-summary></p>
-                <dl class="hero-facts" id="hero-facts"></dl>
-                <div class="stat-grid" id="stat-grid"></div>
-              </aside>
-            </div>
-            <div class="contact-links" id="contact-links"></div>
-          </div>
-          <div class="hero-orb hero-orb-a"></div>
-          <div class="hero-orb hero-orb-b"></div>
-        </section>  
-
-
-        <section class="section" id="skills">
-          <div class="container stack-panel">
-            <div class="section-heading compact" data-reveal>
-              <p class="eyebrow">Skills</p>
-            </div>
-            <div class="stack-grid" id="skill-grid"></div>
-          </div>
-        </section>
-
-        <section class="section section-accent" id="projects">
-          <div class="container">
-            <div class="section-heading compact" data-reveal>
-              <p class="eyebrow">Selected Projects</p>
-            </div>
-            <div class="project-list" id="project-grid"></div>
-          </div>
-        </section>
-
-        <section class="section" id="career">
-          <div class="container career-shell">
-            <div class="section-heading compact" data-reveal>
-              <p class="eyebrow">Career</p>
-            </div>
-            <div class="career-list" id="career-grid"></div>
-          </div>
-        </section>
-
-
-
-      </main>
-
-      <footer class="site-footer">
-        <div class="container footer-inner">
-          <p><span data-name>조용장</span> Portfolio</p>
-          <p><span id="current-year"></span> GitHub Pages-ready static site.</p>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-picture">
+          <svg class="art" viewBox="0 0 1440 670" preserveAspectRatio="xMidYMin slice" role="img" aria-label="개발자의 책상. 모니터 왼쪽에는 React 코드, 오른쪽에는 그 코드로 만든 결재 화면이 떠 있고 옆에 메신저를 띄운 휴대폰이 있다."><rect rx="0" x="0" y="0" width="1440" height="670" fill="#efedef" /><circle cx="1128" cy="262" r="190" fill="#67e8f9" /><rect rx="0" x="0" y="436" width="1440" height="234" fill="#32414a" /><rect rx="0" x="0" y="436" width="1440" height="6" fill="#1b2932" /><rect rx="0" x="430" y="420" width="150" height="40" fill="#213039" /><rect rx="5.5" x="370" y="450" width="270" height="16" fill="#1b2932" /><rect rx="26" x="92" y="40" width="836" height="392" fill="#1b2932" /><clipPath id="sc"><rect x="106" y="54" width="808" height="364" rx="16"/></clipPath><clipPath id="ph"><rect x="969" y="204" width="116" height="232" rx="20"/></clipPath><g clip-path="url(#sc)"><rect rx="0" x="106" y="54" width="404" height="364" fill="#213039" /><rect rx="0" x="510" y="54" width="404" height="364" fill="#fefdfe" /><rect rx="0" x="106" y="54" width="404" height="30" fill="#131e25" /><path d="M176 84V66q0-8 8-8h142q8 0 8 8V84z" fill="#213039"/><rect rx="1.5" x="190" y="81" width="120" height="3" fill="#67e8f9" /><circle cx="126" cy="69" r="4.5" fill="#67e8f9" /><circle cx="142" cy="69" r="4.5" fill="#8fb0b3" /><circle cx="158" cy="69" r="4.5" fill="#32414a" /><text class="m" x="190" y="75" fill="#f1f3f4" font-size="12.5" font-weight="500" text-anchor="start">ApprovalLine.jsx</text><circle cx="321" cy="71" r="3" fill="#67e8f9" /><text class="m" x="350" y="75" fill="#a8bfc6" font-size="12.5" font-weight="500" text-anchor="start">Step.jsx</text><rect x="140" y="251.7" width="358" height="21" rx="6" fill="#02444b"/><rect x="110" y="233.3" width="3" height="56.8" rx="1.5" fill="#67e8f9"/><path d="M165 174.6V349.79999999999995M181 196.5V329.9" stroke="#32414a" stroke-width="1"/><text class="m" x="134" y="107.0" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">1</text><text class="m" xml:space="preserve" x="150" y="107.0" font-size="13"><tspan fill="#67e8f9">export function </tspan><tspan fill="#fefdfe">ApprovalLine</tspan><tspan fill="#a8bfc6">({ </tspan><tspan fill="#f1f3f4">steps</tspan><tspan fill="#a8bfc6"> }) {</tspan></text><text class="m" x="134" y="126.9" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">2</text><text class="m" xml:space="preserve" x="150" y="126.9" font-size="13"><tspan fill="#67e8f9">  const </tspan><tspan fill="#f1f3f4">now</tspan><tspan fill="#a8bfc6"> = </tspan><tspan fill="#f1f3f4">steps.</tspan><tspan fill="#a9e9f2">find</tspan><tspan fill="#a8bfc6">((s) =&gt; </tspan><tspan fill="#f1f3f4">!s.done</tspan><tspan fill="#a8bfc6">);</tspan></text><text class="m" x="134" y="146.8" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">3</text><text class="m" x="134" y="166.7" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">4</text><text class="m" xml:space="preserve" x="150" y="166.7" font-size="13"><tspan fill="#67e8f9">  return </tspan><tspan fill="#a8bfc6">(</tspan></text><text class="m" x="134" y="186.6" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">5</text><text class="m" xml:space="preserve" x="150" y="186.6" font-size="13"><tspan fill="#a8bfc6">    &lt;</tspan><tspan fill="#67e8f9">ol </tspan><tspan fill="#a9e9f2">className</tspan><tspan fill="#a8bfc6">=</tspan><tspan fill="#f1f3f4">"route"</tspan><tspan fill="#a8bfc6">&gt;</tspan></text><text class="m" x="134" y="206.5" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">6</text><text class="m" xml:space="preserve" x="150" y="206.5" font-size="13"><tspan fill="#a8bfc6">      {</tspan><tspan fill="#f1f3f4">steps.</tspan><tspan fill="#a9e9f2">map</tspan><tspan fill="#a8bfc6">((step) =&gt; (</tspan></text><text class="m" x="134" y="226.4" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">7</text><text class="m" xml:space="preserve" x="150" y="226.4" font-size="13"><tspan fill="#a8bfc6">        &lt;</tspan><tspan fill="#67e8f9">Step</tspan></text><text class="m" x="134" y="246.3" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">8</text><text class="m" xml:space="preserve" x="150" y="246.3" font-size="13"><tspan fill="#a9e9f2">          key</tspan><tspan fill="#a8bfc6">={</tspan><tspan fill="#f1f3f4">step.id</tspan><tspan fill="#a8bfc6">}</tspan></text><text class="m" x="134" y="266.2" fill="#f1f3f4" font-size="11.5" font-weight="400" text-anchor="end">9</text><text class="m" xml:space="preserve" x="150" y="266.2" font-size="13"><tspan fill="#a9e9f2">          active</tspan><tspan fill="#a8bfc6">={</tspan><tspan fill="#f1f3f4">step === now</tspan><tspan fill="#a8bfc6">}</tspan></text><text class="m" x="134" y="286.1" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">10</text><text class="m" xml:space="preserve" x="150" y="286.1" font-size="13"><tspan fill="#a8bfc6">          {...</tspan><tspan fill="#f1f3f4">step</tspan><tspan fill="#a8bfc6">}</tspan></text><text class="m" x="134" y="306.0" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">11</text><text class="m" xml:space="preserve" x="150" y="306.0" font-size="13"><tspan fill="#a8bfc6">        /&gt;</tspan></text><text class="m" x="134" y="325.9" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">12</text><text class="m" xml:space="preserve" x="150" y="325.9" font-size="13"><tspan fill="#a8bfc6">      ))}</tspan></text><text class="m" x="134" y="345.8" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">13</text><text class="m" xml:space="preserve" x="150" y="345.8" font-size="13"><tspan fill="#a8bfc6">    &lt;/</tspan><tspan fill="#67e8f9">ol</tspan><tspan fill="#a8bfc6">&gt;</tspan></text><text class="m" x="134" y="365.7" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">14</text><text class="m" xml:space="preserve" x="150" y="365.7" font-size="13"><tspan fill="#a8bfc6">  );</tspan></text><text class="m" x="134" y="385.6" fill="#7f99a2" font-size="11.5" font-weight="400" text-anchor="end">15</text><text class="m" xml:space="preserve" x="150" y="385.6" font-size="13"><tspan fill="#a8bfc6">}</tspan></text><rect x="393" y="254.2" width="2" height="16" rx="1" class="caret" fill="#67e8f9"/><rect x="106" y="397" width="404" height="21" fill="#02444b"/><g fill="none" stroke="#f1f3f4" stroke-width="1.4"><circle cx="126" cy="404" r="2.2"/><circle cx="126" cy="411.5" r="2.2"/><circle cx="133" cy="404" r="2.2"/><path d="M126 406.200v3M133 406.200q0 3-5 4"/></g><text class="m" x="141" y="412" fill="#f1f3f4" font-size="11" font-weight="500" text-anchor="start">main</text><text class="m" x="498" y="412" fill="#f1f3f4" font-size="11" font-weight="500" text-anchor="end">9:31   React JSX</text><rect rx="0" x="510" y="54" width="404" height="30" fill="#c9dcde" /><g fill="none" stroke="#02444b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M530 65l-4 4 4 4M544 65l4 4-4 4"/><path d="M569 66a5 5 0 1 0 1 5M570 63v4h-4"/></g><rect x="586" y="60" width="312" height="18" rx="9" fill="#fefdfe"/><text class="m" x="600" y="73.5" fill="#1b2932" font-size="11.5" font-weight="500" text-anchor="start">localhost:3000/approval/line</text><rect rx="0" x="510" y="84" width="92" height="334" fill="#efedef" /><rect x="519" y="97" width="74" height="28" rx="14" fill="#02444b"/><text class="k" x="556" y="115.5" fill="#f1f3f4" font-size="12" font-weight="700" text-anchor="middle">결재 작성</text><rect x="516" y="168" width="80" height="28" rx="10" fill="#fefdfe"/><text class="k" x="526" y="157" fill="#1b2932" font-size="12.5" font-weight="400" text-anchor="start">상신함</text><text class="k" x="526" y="187" fill="#1b2932" font-size="12.5" font-weight="800" text-anchor="start">미결함</text><text class="k" x="526" y="217" fill="#1b2932" font-size="12.5" font-weight="400" text-anchor="start">기결함</text><text class="k" x="526" y="247" fill="#1b2932" font-size="12.5" font-weight="400" text-anchor="start">통보함</text><circle cx="582" cy="182" r="8.5" fill="#1b2932" /><text class="k" x="582" y="186" fill="#f1f3f4" font-size="11" font-weight="700" text-anchor="middle">3</text><text class="k" x="620" y="114" fill="#040404" font-size="18" font-weight="800" text-anchor="start">휴가 신청서</text><rect x="842" y="98" width="56" height="22" rx="11" fill="#c9dcde"/><text class="k" x="870" y="113.5" fill="#02444b" font-size="11.5" font-weight="700" text-anchor="middle">진행 중</text><text class="k" x="620" y="133" fill="#32414a" font-size="11.5" font-weight="500" text-anchor="start">연차 1일 · 결재선 4단계</text><path d="M632 168V352" stroke="#c9dcde" stroke-width="3"/><path d="M632 168V218" stroke="#02444b" stroke-width="3"/><rect x="654" y="146" width="244" height="44" rx="14" fill="#efedef"/><text class="k" x="669" y="172.5" fill="#040404" font-size="14" font-weight="800" text-anchor="start">기안</text><text class="k" x="702" y="172.5" fill="#32414a" font-size="12" font-weight="500" text-anchor="start">본인</text><text class="k" x="884" y="172.5" fill="#32414a" font-size="11.5" font-weight="400" text-anchor="end">09:12 상신</text><circle cx="632" cy="168" r="11" fill="#02444b" /><path d="M627 168l3.800 4 7-7.500" fill="none" stroke="#f1f3f4" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><rect x="654" y="196" width="244" height="78" rx="14" fill="#67e8f9"/><text class="k" x="669" y="222.5" fill="#040404" font-size="14" font-weight="800" text-anchor="start">검토</text><text class="k" x="702" y="222.5" fill="#1b2932" font-size="12" font-weight="500" text-anchor="start">파트장</text><text class="k" x="884" y="222.5" fill="#1b2932" font-size="11.5" font-weight="700" text-anchor="end">내 차례</text><rect x="669" y="238" width="102" height="27" rx="13.500" fill="#fefdfe"/><rect x="782" y="238" width="102" height="27" rx="13.500" fill="#1b2932"/><text class="k" x="720" y="256" fill="#1b2932" font-size="12.5" font-weight="700" text-anchor="middle">반려</text><text class="k" x="833" y="256" fill="#f1f3f4" font-size="12.5" font-weight="700" text-anchor="middle">승인</text><circle cx="632" cy="218" r="11" fill="#1b2932" /><circle cx="632" cy="218" r="4.5" fill="#67e8f9" /><rect x="654" y="280" width="244" height="44" rx="14" fill="#efedef"/><text class="k" x="669" y="306.5" fill="#040404" font-size="14" font-weight="800" text-anchor="start">합의</text><text class="k" x="702" y="306.5" fill="#32414a" font-size="12" font-weight="500" text-anchor="start">인사팀</text><text class="k" x="884" y="306.5" fill="#32414a" font-size="11.5" font-weight="400" text-anchor="end">대기</text><circle cx="632" cy="302" r="9.5" fill="#fefdfe" stroke="#8fb0b3" stroke-width="3"/><rect x="654" y="330" width="244" height="44" rx="14" fill="#efedef"/><text class="k" x="669" y="356.5" fill="#040404" font-size="14" font-weight="800" text-anchor="start">승인</text><text class="k" x="702" y="356.5" fill="#32414a" font-size="12" font-weight="500" text-anchor="start">팀장</text><text class="k" x="884" y="356.5" fill="#32414a" font-size="11.5" font-weight="400" text-anchor="end">대기</text><circle cx="632" cy="352" r="9.5" fill="#fefdfe" stroke="#8fb0b3" stroke-width="3"/><rect x="654" y="393" width="38" height="6" rx="3" fill="#02444b"/><rect x="697" y="393" width="38" height="6" rx="3" fill="#c9dcde"/><rect x="740" y="393" width="38" height="6" rx="3" fill="#c9dcde"/><rect x="783" y="393" width="38" height="6" rx="3" fill="#c9dcde"/><text class="k" x="898" y="400" fill="#32414a" font-size="11.5" font-weight="500" text-anchor="end">1/4 완료</text></g><rect rx="26" x="962" y="196" width="130" height="252" fill="#1b2932" /><g clip-path="url(#ph)"><rect rx="0" x="969" y="204" width="116" height="232" fill="#fefdfe" /><rect rx="0" x="969" y="204" width="116" height="34" fill="#02444b" /><text class="k" x="985" y="227" fill="#f1f3f4" font-size="14" font-weight="600" text-anchor="start">메신저</text><rect x="977" y="250" width="80" height="27" rx="13" fill="#c9dcde"/><text class="k" x="1017.0" y="267.5" fill="#1b2932" font-size="11" font-weight="700" text-anchor="middle">결재 올렸어요</text><rect x="1001" y="284" width="76" height="27" rx="13" fill="#67e8f9"/><text class="k" x="1039.0" y="301.5" fill="#1b2932" font-size="11" font-weight="700" text-anchor="middle">확인할게요</text><rect x="977" y="328" width="96" height="27" rx="13" fill="#c9dcde"/><text class="k" x="1025.0" y="345.5" fill="#1b2932" font-size="11" font-weight="700" text-anchor="middle">웹에서도 되네요</text><rect x="1025" y="362" width="52" height="27" rx="13" fill="#67e8f9"/><text class="k" x="1051.0" y="379.5" fill="#1b2932" font-size="11" font-weight="700" text-anchor="middle">네 :)</text><rect x="977" y="402" width="100" height="24" rx="12" fill="#efedef"/><circle cx="1065" cy="414" r="8" fill="#02444b" /><path d="M1062 414.500l3-3.500 3 3.500M1065 411v6.500" fill="none" stroke="#f1f3f4" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></g><rect rx="5.5" x="948" y="446" width="158" height="10" fill="#213039" /><path d="M1190 380C1130 330 1128 250 1150 190C1186 246 1200 320 1190 380Z" fill="#02444b" stroke="#02444b" stroke-width="14" stroke-linejoin="round"/><path d="M1192 380C1172 290 1186 200 1214 140C1242 220 1232 310 1192 380Z" fill="#1b2932" stroke="#1b2932" stroke-width="14" stroke-linejoin="round"/><path d="M1192 380C1220 300 1262 262 1312 246C1300 310 1256 362 1192 380Z" fill="#02444b" stroke="#02444b" stroke-width="14" stroke-linejoin="round"/><path d="M1190 384C1160 350 1124 330 1100 330C1116 364 1150 384 1190 384Z" fill="#32414a" stroke="#32414a" stroke-width="14" stroke-linejoin="round"/><path d="M1152 200Q1186 300 1190 380M1214 152Q1212 280 1192 380M1304 252Q1240 300 1192 380" fill="none" stroke="#8fb0b3" stroke-width="2.5" stroke-linecap="round"/><path d="M1136 376H1248L1238 476Q1235 500 1211 500H1173Q1149 500 1146 476Z" fill="#f1f3f4" /><path d="M1208 376H1248L1238 476Q1235 500 1211 500H1208Z" fill="#c9dcde" /><rect rx="5.5" x="1130" y="370" width="124" height="16" fill="#c9dcde" /><path d="M1386 452h6a22 22 0 0 1 0 46h-6" fill="none" stroke="#c9dcde" stroke-width="11"/><path d="M1296 438H1390V494Q1390 526 1358 526H1328Q1296 526 1296 494Z" fill="#f1f3f4" /><path d="M1368 438H1390V494Q1390 526 1358 526Q1368 516 1368 494Z" fill="#c9dcde" /><rect rx="5.5" x="1292" y="430" width="102" height="13" fill="#67e8f9" /><text class="m" x="1332" y="492" fill="#02444b" font-size="20" font-weight="500" text-anchor="middle">&lt;/&gt;</text><rect rx="26" x="900" y="556" width="400" height="92" fill="#1b2932" /><rect rx="5.5" x="910" y="565.0" width="23.1" height="15.5" fill="#02444b" /><rect rx="5.5" x="937.1" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="964.2" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="991.3" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1018.4" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1045.5" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1072.6" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1099.7" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1126.8" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1153.9" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1181.0" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1208.1" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1235.2" y="565.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1262.3" y="565.0" width="23.1" height="15.5" fill="#02444b" /><rect rx="5.5" x="910" y="584.5" width="23.1" height="15.5" fill="#02444b" /><rect rx="5.5" x="937.1" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="964.2" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="991.3" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1018.4" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1045.5" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1072.6" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1099.7" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1126.8" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1153.9" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1181.0" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1208.1" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1235.2" y="584.5" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1262.3" y="584.5" width="23.1" height="15.5" fill="#67e8f9" /><rect rx="5.5" x="910" y="604.0" width="23.1" height="15.5" fill="#02444b" /><rect rx="5.5" x="937.1" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="964.2" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="991.3" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1018.4" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1045.5" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1072.6" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1099.7" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1126.8" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1153.9" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1181.0" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1208.1" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1235.2" y="604.0" width="23.1" height="15.5" fill="#efedef" /><rect rx="5.5" x="1262.3" y="604.0" width="23.1" height="15.5" fill="#02444b" /><rect rx="5.5" x="910" y="623.5" width="33.9" height="15.5" fill="#02444b" /><rect rx="5.5" x="947.9" y="623.5" width="33.9" height="15.5" fill="#02444b" /><rect rx="5.5" x="985.9" y="623.5" width="33.9" height="15.5" fill="#02444b" /><rect rx="5.5" x="1023.8" y="623.5" width="142.3" height="15.5" fill="#efedef" /><rect rx="5.5" x="1170.2" y="623.5" width="33.9" height="15.5" fill="#02444b" /><rect rx="5.5" x="1208.1" y="623.5" width="33.9" height="15.5" fill="#02444b" /><rect rx="5.5" x="1246.0" y="623.5" width="39.4" height="15.5" fill="#02444b" /><path d="M1336 592a22 24 0 0 1 44 0v30a22 22 0 0 1-44 0z" fill="#efedef" /><path d="M1358 578v18" stroke="#02444b" stroke-width="4"/></svg>
+          <div class="inspector" aria-hidden="true"><span><b>svg.hero</b> <em id="hero-size"></em></span></div>
         </div>
-      </footer>
-    </div>
+        <div class="hero-panel">
+          <h1 id="hero-title"><span data-text="headline.0">복잡한 결재를</span> <span data-text="headline.1">쉬운 화면으로.</span></h1>
+          <div>
+            <p class="hero-lede" data-text="lede">프론트엔드 개발자 조용장입니다. 사내 결재 서비스를 만들고 운영하며, 메신저를 웹으로 옮기고 있습니다.</p>
+            <div class="hero-actions">
+              <a class="button" href="#work">작업 보기</a>
+              <a class="button button-outline" href="./jo_yongjang_resume.docx" download data-link="resume">이력서 받기</a>
+            </div>
+            <p class="hero-trust" data-text="trust">2023년부터 Samsung SDS에서 일하고 있습니다</p>
+          </div>
+        </div>
+      </section>
 
-    <script type="module" src="./scripts/main.js"></script>
+      <section class="work" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">직접 만들고 운영한 화면들</h2>
+        <div class="gallery" id="gallery"></div>
+        <noscript><p>작업 목록을 보려면 JavaScript를 켜 주세요. 이력서에서도 같은 내용을 볼 수 있습니다.</p></noscript>
+
+        <div class="career" id="career">
+          <h3>경력</h3>
+          <ol id="career-list"></ol>
+        </div>
+      </section>
+
+      <section class="skills" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">화면을 만들 때 쓰는 기술</h2>
+        <ul class="marks">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" class="thin"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" class="thin"><path d="M16.634 16.504c.87-.075 1.543-.84 1.5-1.754-.047-.914-.796-1.648-1.709-1.648h-.061a1.71 1.71 0 00-1.648 1.769c.03.479.226.869.494 1.153-1.048 2.038-2.621 3.536-5.005 4.795-1.603.838-3.296 1.154-4.944.93-1.378-.195-2.456-.81-3.116-1.799-.988-1.499-1.078-3.116-.255-4.734.6-1.17 1.499-2.023 2.099-2.443a9.96 9.96 0 01-.42-1.543C-.868 14.408-.416 18.752.932 20.805c1.004 1.498 3.057 2.456 5.304 2.456.6 0 1.23-.044 1.843-.194 3.897-.749 6.848-3.086 8.541-6.532zm5.348-3.746c-2.32-2.728-5.738-4.226-9.634-4.226h-.51c-.253-.554-.837-.899-1.498-.899h-.045c-.943 0-1.678.81-1.647 1.753.03.898.794 1.648 1.708 1.648h.074a1.69 1.69 0 001.499-1.049h.555c2.309 0 4.495.674 6.488 1.992 1.527 1.005 2.622 2.323 3.237 3.897.538 1.288.509 2.547-.045 3.597-.855 1.647-2.294 2.517-4.196 2.517-1.199 0-2.367-.375-2.967-.644-.36.298-.96.793-1.394 1.093 1.318.598 2.652.943 3.94.943 2.922 0 5.094-1.647 5.919-3.236.898-1.798.824-4.824-1.47-7.416zM6.49 17.042c.03.899.793 1.648 1.708 1.648h.06a1.688 1.688 0 001.648-1.768c0-.9-.779-1.647-1.693-1.647h-.06c-.06 0-.15 0-.226.029-1.243-2.098-1.768-4.347-1.572-6.772.12-1.828.72-3.417 1.797-4.735.9-1.124 2.593-1.68 3.747-1.708 3.236-.061 4.585 3.971 4.689 5.574l1.498.45C17.741 3.197 14.686.62 11.764.62 9.02.62 6.49 2.613 5.47 5.535 4.077 9.43 4.991 13.177 6.7 16.174c-.15.195-.24.539-.21.868z"/></svg>Redux</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" class="thin"><path d="M6.9297 13.6875c.164-.0938.375-.0352.4687.1328l.0625.1055c.4805.8515.9805 1.6601 1.5 2.4258.6133.9023 1.3047 1.8164 2.0743 2.7421a.3455.3455 0 0 1-.0391.4844l-.0742.0664c-2.543 2.2227-4.1914 2.664-4.9532 1.332-.746-1.3046-.4765-3.6718.8086-7.1093a.3437.3437 0 0 1 .1524-.1797ZM17.75 16.3008c.1836-.0313.3594.086.3945.2695l.0196.1016c.6289 3.2851.1875 4.9297-1.3243 4.9297-1.4804 0-3.3593-1.4024-5.6484-4.2032a.3271.3271 0 0 1-.0742-.2226c0-.1875.1562-.3399.3437-.3399h.1211a32.9838 32.9838 0 0 0 2.8086-.0976c1.0703-.086 2.1914-.2305 3.3594-.4375zm.871-6.9766a.3528.3528 0 0 1 .4454-.211l.1016.0352c3.2617 1.1094 4.5039 2.332 3.7187 3.6641-.7656 1.3047-2.9922 2.254-6.6836 2.8477-.082.0117-.168-.004-.2383-.047-.168-.0976-.2265-.3085-.125-.4765l.0625-.1054c.504-.8438.957-1.6836 1.3672-2.5235.4766-.9883.9297-2.0508 1.3516-3.1836zM7.797 8.3398c.082-.0117.168.004.2383.047.168.0976.2265.3085.125.4765l-.0625.1054a34.0882 34.0882 0 0 0-1.3672 2.5235c-.4766.9883-.9297 2.0508-1.3516 3.1836a.3528.3528 0 0 1-.4453.211l-.1016-.0352c-3.2617-1.1094-4.5039-2.332-3.7187-3.6641.7656-1.3047 2.9922-2.254 6.6836-2.8477Zm5.2812-3.9843c2.543-2.2227 4.1914-2.664 4.9532-1.332.746 1.3046.4765 3.6718-.8086 7.1093a.3436.3436 0 0 1-.1524.1797c-.164.0938-.375.0352-.4687-.1328l-.0625-.1055c-.4805-.8515-.9805-1.6601-1.5-2.4258-.6133-.9023-1.3047-1.8164-2.0743-2.7421a.3455.3455 0 0 1 .0391-.4844Zm-5.793-2.082c1.4805 0 3.3633 1.4023 5.6485 4.203a.3488.3488 0 0 1 .0781.2188c-.0039.1914-.1562.3438-.3476.3438l-.1172-.004a34.5835 34.5835 0 0 0-2.8086.1016c-1.0742.086-2.1953.2305-3.3633.4375a.343.343 0 0 1-.3945-.2734l-.0196-.0977c-.629-3.2851-.1876-4.9297 1.3242-4.9297Zm2.8711 5.8124h3.6875a.638.638 0 0 1 .5508.3164l1.8477 3.2188a.6437.6437 0 0 1 0 .6289l-1.8477 3.2227a.638.638 0 0 1-.5507.3164h-3.6875c-.2266 0-.4375-.1211-.547-.3164L7.7579 12.25a.6437.6437 0 0 1 0-.629l1.8516-3.2187c.1093-.1953.3203-.3164.5468-.3164Zm3.2305.793a.638.638 0 0 1 .5508.3164l1.3906 2.4258a.6437.6437 0 0 1 0 .6289l-1.3906 2.4297a.638.638 0 0 1-.5508.3164h-2.7734c-.2266 0-.4375-.1211-.5469-.3164L8.672 12.25a.6437.6437 0 0 1 0-.629l1.3945-2.4257c.1094-.1953.3203-.3164.5469-.3164Zm-.4922.8672h-1.789c-.2266 0-.4336.1172-.547.3164l-.8983 1.5586a.6437.6437 0 0 0 0 .6289l.8984 1.5625a.6317.6317 0 0 0 .5469.3164h1.789a.6317.6317 0 0 0 .547-.3164l.8983-1.5625a.6437.6437 0 0 0 0-.629l-.8984-1.5585c-.1133-.1992-.3203-.3164-.5469-.3164Zm-.4765.8281c.2265 0 .4375.1211.5468.3164l.422.7305c.1132.1953.1132.4375 0 .6289l-.422.7344c-.1093.1953-.3203.3164-.5468.3164h-.836a.6317.6317 0 0 1-.5468-.3164l-.422-.7344c-.1132-.1914-.1132-.4336 0-.629l.422-.7304a.6317.6317 0 0 1 .5468-.3164zm-.418.8164a.548.548 0 0 0-.4727.2735c-.0976.168-.0976.375 0 .5468a.5444.5444 0 0 0 .4727.2696.5444.5444 0 0 0 .4727-.2696c.0976-.1718.0976-.3789 0-.5468A.548.548 0 0 0 12 11.3906Zm-4.4219.5469h.9805M18.9805 7.75c.3906-1.8945.4765-3.3438.2226-4.3984-.1484-.629-.4218-1.1368-.8398-1.5078-.4414-.3907-1-.582-1.625-.582-1.0352 0-2.1211.4726-3.2813 1.3671-.4726.3633-.9648.8047-1.4726 1.3164-.043-.0508-.086-.1015-.1367-.1445-1.4454-1.2852-2.6602-2.082-3.6993-2.3906-.6171-.1836-1.1953-.1993-1.7226-.0235-.5586.1875-1.004.5742-1.3164 1.1172-.5156.8945-.6524 2.0742-.461 3.5274.0782.5898.2149 1.2343.4024 1.9335a1.1187 1.1187 0 0 0-.2149.047C3.008 8.621 1.711 9.2694.9258 10.0155c-.4649.4414-.7695.9375-.8828 1.4805-.1133.5781 0 1.1562.3125 1.6992.5156.8945 1.4648 1.5977 2.8164 2.1563.543.2226 1.1562.4257 1.8437.6093a1.0227 1.0227 0 0 0-.0703.2266c-.3906 1.8906-.4765 3.3438-.2226 4.3945.1484.629.4257 1.1407.8398 1.5078.4414.3907 1 .582 1.625.582 1.0352 0 2.121-.4726 3.2813-1.3632.4765-.3711.9726-.8164 1.4882-1.336a1.2 1.2 0 0 0 .1953.2266c1.4454 1.2852 2.6602 2.082 3.6993 2.3906.6172.1836 1.1953.1993 1.7226.0235.5586-.1875 1.004-.5742 1.3164-1.1172.5157-.8945.6524-2.0742.461-3.5273-.082-.6133-.2227-1.2813-.4258-2.0118a1.2248 1.2248 0 0 0 .2383-.0468c1.828-.6094 3.125-1.2578 3.9101-2.004.4649-.4413.7696-.9374.8828-1.4804.1133-.5781 0-1.1563-.3125-1.6992-.5156-.8946-1.4648-1.5977-2.8164-2.1563-.5586-.2304-1.1953-.4414-1.9062-.625a.8647.8647 0 0 0 .0586-.1953z"/></svg>React Query</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" class="thin"><path d="M12.0111 0c-.85 0-1.5392.6891-1.5392 1.5392 0 .8501.6891 1.5393 1.5392 1.5393.595 0 1.11-.338 1.3662-.832 2.2208 1.2675 3.847 5.4728 3.847 10.3623 0 2.0715-.2891 4.056-.825 5.7685a.3215.3215 0 0 0 .2107.403.322.322 0 0 0 .4033-.2111c.5558-1.7763.8542-3.8251.8542-5.9604 0-5.1927-1.7717-9.686-4.3206-11.0027.001-.0223.0035-.0443.0035-.0669 0-.85-.6891-1.5392-1.5393-1.5392zm0 .6432a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm-5.486 4.3052c-2.067.0074-3.6473.6646-4.3885 1.9485-.7375 1.2774-.5267 2.971.5113 4.7813a.3217.3217 0 0 0 .558-.32C2.271 9.7274 2.089 8.266 2.6938 7.2185c.821-1.422 3.033-1.9552 5.9321-1.4271a.3216.3216 0 0 0 .1153-.6329c-.784-.1428-1.5271-.2125-2.216-.21zm11.0522.0176a.3216.3216 0 0 0-.0084.6432c1.8337.0239 3.1556.5956 3.7502 1.6256.8192 1.419.1798 3.5947-1.7182 5.837a.322.322 0 0 0 .0377.4535.3215.3215 0 0 0 .4532-.0377c2.0535-2.426 2.7708-4.8661 1.7845-6.5744-.7257-1.257-2.26-1.9207-4.299-1.9472zm-2.6984.2924a.3225.3225 0 0 0-.0647.0072c-1.8568.3979-3.8333 1.1755-5.7314 2.2714-4.5699 2.6384-7.5924 6.4948-7.3601 9.3717-.4726.2628-.7928.7664-.7928 1.3455 0 .85.6892 1.5392 1.5393 1.5392.85 0 1.5392-.6891 1.5392-1.5392 0-.8501-.6891-1.5393-1.5392-1.5393-.038 0-.0754.003-.1128.0057-.1002-2.5597 2.7434-6.1412 7.048-8.6265 1.8413-1.063 3.7551-1.8163 5.5445-2.1997a.3217.3217 0 0 0-.07-.636zm-2.8787 6.2364a1.1192 1.1192 0 0 0-.2243.0255c-.6012.1301-.983.7225-.8533 1.3238.1302.6012.7226.9832 1.3238.8533.6012-.1302.9832-.7226.8533-1.3238-.1139-.526-.5816-.8844-1.0995-.8788zM4.532 13.341a.321.321 0 0 0-.2318.0835.3214.3214 0 0 0-.0214.4542c1.2682 1.3936 2.9157 2.701 4.7946 3.7857 4.4146 2.5489 9.1056 3.2849 11.5608 1.8392a1.53 1.53 0 0 0 .8966.2899c.8501 0 1.5392-.6891 1.5392-1.5392 0-.8501-.689-1.5393-1.5392-1.5393-.85 0-1.5392.6892-1.5392 1.5393 0 .276.0737.5344.201.7584-2.2448 1.214-6.631.5002-10.7976-1.9054-1.8228-1.0524-3.418-2.3181-4.6404-3.6614a.3206.3206 0 0 0-.2226-.1049zm-2.0628 4.0172a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm19.0616 0a.896.896 0 1 1 0 1.792.891.891 0 0 1-.5864-.2194c-.0025-.004-.0039-.0083-.0066-.0123a.3195.3195 0 0 0-.0957-.0914.896.896 0 0 1 .6887-1.4689zm-14.0045 1.368a.3215.3215 0 0 0-.3207.4296C8.2793 22.154 10.036 24 12.0111 24c1.4406 0 2.7735-.9822 3.8128-2.711a.3215.3215 0 0 0-.11-.4413.3219.3219 0 0 0-.4415.11c-.934 1.5537-2.0812 2.399-3.2613 2.399-1.6407 0-3.2075-1.6465-4.2-4.4179a.3216.3216 0 0 0-.2848-.2126z"/></svg>Electron</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z"/></svg>AWS</li>
+        </ul>
+        <p data-text="moreSkills"></p>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">함께 만들 화면이 있다면</h2>
+        <p class="contact-lede">채용, 협업, 작업에 대한 질문 모두 좋습니다. 편한 방법으로 연락해 주세요.</p>
+        <div class="channels" id="channels"></div>
+
+        <form class="message" id="message-form" novalidate>
+          <div class="field">
+            <label for="f-name">이름</label>
+            <input id="f-name" name="name" autocomplete="name" placeholder="홍길동" required aria-describedby="e-name" />
+            <p class="error" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">이메일</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="e-email" />
+            <p class="error" id="e-email"></p>
+          </div>
+          <div class="field field-message">
+            <label for="f-message">메시지</label>
+            <textarea id="f-message" name="message" placeholder="어떤 화면을 만들고 계신가요?" required aria-describedby="e-message"></textarea>
+            <p class="error" id="e-message"></p>
+          </div>
+          <div class="message-send">
+            <button class="button" type="submit">메일 쓰기</button>
+            <p id="form-status" role="status">누르면 메일 앱에 내용이 채워집니다.</p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <nav aria-label="작업"><h2>작업</h2><ul id="footer-work"></ul></nav>
+        <nav aria-label="페이지">
+          <h2>페이지</h2>
+          <ul>
+            <li><a href="#top">처음으로</a></li>
+            <li><a href="#career">경력</a></li>
+            <li><a href="#skills">기술</a></li>
+            <li><a href="#contact">연락</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="연락"><h2>연락</h2><ul id="footer-contact"></ul></nav>
+      </div>
+      <div class="footer-name">
+        <svg class="closing-tag" viewBox="0 0 1296 300" role="img" aria-label="조용장"><text x="648" y="232" text-anchor="middle" textLength="1350" lengthAdjust="spacingAndGlyphs"><tspan class="sign">&lt;/</tspan>조용장<tspan class="sign">&gt;</tspan></text></svg>
+        <p>HTML, CSS, JavaScript만으로 만들었습니다.</p>
+      </div>
+      <div class="footer-end">
+        <p>© <span id="year">2026</span> 조용장</p>
+        <p class="social">
+          <a href="https://github.com/dydwkd486" target="_blank" rel="noreferrer" data-link="github">GitHub</a>
+          <a href="mailto:dydwkd48670@gmail.com" data-link="email">이메일</a>
+        </p>
+      </div>
+    </footer>
+
+    <dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
+
+    <script src="./scripts/site-content.js"></script>
+    <script src="./scripts/illustrations.js"></script>
+    <script src="./scripts/main.js"></script>
   </body>
 </html>
